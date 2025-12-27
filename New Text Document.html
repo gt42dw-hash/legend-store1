@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر Legend MC | رتب السيرفر</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.3);
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 p-2 rounded-lg">
+                    <i class="fas fa-cube text-xl text-white"></i>
+                </div>
+                <h1 class="text-2xl font-black tracking-wider uppercase text-blue-500">Legend <span class="text-white">MC</span></h1>
+            </div>
+            <div class="hidden md:flex gap-8 font-bold">
+                <a href="#" class="hover:text-blue-400 transition">الرئيسية</a>
+                <a href="#ranks" class="hover:text-blue-400 transition">الرتب</a>
+                <a href="#" class="hover:text-blue-400 transition">القوانين</a>
+                <a href="#" class="hover:text-blue-400 transition">الدعم الفني</a>
+            </div>
+            <button onclick="openCart()" class="relative bg-slate-800 p-3 rounded-full hover:bg-slate-700 transition">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-xs w-5 h-5 flex items-center justify-center rounded-full">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient py-20 px-4 text-center border-b border-slate-800">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-black mb-6 leading-tight">ارتقِ بتجربتك في <span class="text-blue-500">Legend MC</span></h2>
+            <p class="text-slate-400 text-lg mb-10">اختر الرتبة التي تناسبك واحصل على مميزات حصرية تجعلك الأفضل في السيرفر.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#ranks" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition flex items-center gap-2">
+                    <i class="fas fa-bolt"></i> تصفح الرتب الآن
+                </a>
+                <div class="bg-slate-800 px-6 py-4 rounded-xl border border-slate-700 flex items-center gap-3">
+                    <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="font-bold font-mono">play.legendmc.net</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ranks Section -->
+    <section id="ranks" class="py-20 container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h3 class="text-3xl font-black mb-2">رتب السيرفر المتوفرة</h3>
+            <div class="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Rank: VIP -->
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-8 card-glow flex flex-col">
+                <div class="mb-6">
+                    <span class="bg-green-500/10 text-green-500 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">الأكثر توفيراً</span>
+                    <h4 class="text-3xl font-bold mt-4">رتبة VIP</h4>
+                    <p class="text-slate-400 mt-2">بداية قوية لمغامرتك</p>
+                </div>
+                <div class="text-4xl font-black mb-8">9.99$ <span class="text-sm text-slate-500 font-normal">/ شهر</span></div>
+                <ul class="space-y-4 mb-10 flex-grow text-right">
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> دخول السيرفر الممتلئ</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> لون أخضر مميز في الشات</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> إمكانية الطيران في اللوبي</li>
+                    <li class="flex items-center gap-3 text-slate-500"><i class="fas fa-times"></i> لا يوجد اختصار للأوامر</li>
+                </ul>
+                <button onclick="addToCart('رتبة VIP', 9.99)" class="w-full py-4 rounded-xl border-2 border-blue-600 text-blue-500 font-bold hover:bg-blue-600 hover:text-white transition">إضافة للسلة</button>
+            </div>
+
+            <!-- Rank: LEGEND -->
+            <div class="bg-slate-800 border-2 border-blue-500 rounded-2xl p-8 card-glow flex flex-col relative scale-105 gold-glow">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-bold">الأكثر طلباً</div>
+                <div class="mb-6 text-center">
+                    <h4 class="text-4xl font-black mt-4 text-blue-400">LEGEND</h4>
+                    <p class="text-slate-300 mt-2">كن أسطورة السيرفر الحقيقية</p>
+                </div>
+                <div class="text-5xl font-black mb-8 text-center">24.99$ <span class="text-sm text-slate-500 font-normal">/ شهر</span></div>
+                <ul class="space-y-4 mb-10 flex-grow">
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> كافة مميزات الـ VIP</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> تاغ [LEGEND] ذهبي</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> الوصول إلى المتجر السري</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> 10 مفاتيح صناديق أسبوعياً</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> أمر /fix للادوات</li>
+                </ul>
+                <button onclick="addToCart('رتبة LEGEND', 24.99)" class="w-full py-4 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-lg shadow-blue-500/20 transition">شراء الآن</button>
+            </div>
+
+            <!-- Rank: MVP+ -->
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-8 card-glow flex flex-col">
+                <div class="mb-6">
+                    <h4 class="text-3xl font-bold mt-4">رتبة MVP+</h4>
+                    <p class="text-slate-400 mt-2">للمحترفين فقط</p>
+                </div>
+                <div class="text-4xl font-black mb-8">14.99$ <span class="text-sm text-slate-500 font-normal">/ شهر</span></div>
+                <ul class="space-y-4 mb-10 flex-grow">
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-purple-500"></i> كافة مميزات الـ VIP</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-purple-500"></i> 5 مفاتيح صناديق شهرياً</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-purple-500"></i> تغيير لون التاغ الخاص بك</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check text-purple-500"></i> ميزة الاختفاء في السيرفر</li>
+                </ul>
+                <button onclick="addToCart('رتبة MVP+', 14.99)" class="w-full py-4 rounded-xl border-2 border-blue-600 text-blue-500 font-bold hover:bg-blue-600 hover:text-white transition">إضافة للسلة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-12 mt-20">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="text-slate-400 hover:text-blue-500 text-2xl transition"><i class="fab fa-discord"></i></a>
+                <a href="#" class="text-slate-400 hover:text-blue-400 text-2xl transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-slate-400 hover:text-red-500 text-2xl transition"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="text-slate-500">جميع الحقوق محفوظة لـ &copy; 2024 Legend MC Store</p>
+            <p class="text-slate-600 text-sm mt-2">نحن غير تابعين لشركة Mojang AB.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-[100] modal-overlay flex items-center justify-center p-4">
+        <div class="bg-slate-900 w-full max-w-md rounded-2xl border border-slate-800 shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+            <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+                <h3 class="text-xl font-bold">سلة المشتريات</h3>
+                <button onclick="closeCart()" class="text-slate-400 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <div id="cart-items" class="p-6 max-h-64 overflow-y-auto space-y-4">
+                <p class="text-center text-slate-500 py-10">السلة فارغة حالياً</p>
+            </div>
+            
+            <div class="p-6 bg-slate-800/50 border-t border-slate-800">
+                <!-- Promo Code Section -->
+                <div class="mb-6">
+                    <label class="text-xs text-slate-400 block mb-2 font-bold">هل لديك كود خصم؟</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="promo-input" placeholder="مثال: LEGEND" class="flex-grow bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-blue-500 uppercase">
+                        <button onclick="applyPromoCode()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-bold transition">تفعيل</button>
+                    </div>
+                    <p id="promo-msg" class="text-[10px] mt-1 hidden font-bold"></p>
+                </div>
+
+                <div class="space-y-2 mb-6">
+                    <div class="flex justify-between items-center text-slate-400 text-sm">
+                        <span>المجموع الفرعي:</span>
+                        <span id="subtotal">0.00$</span>
+                    </div>
+                    <div id="discount-row" class="hidden flex justify-between items-center text-green-500 text-sm">
+                        <span>الخصم (<span id="discount-percent">0</span>%):</span>
+                        <span id="discount-amount">-0.00$</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-slate-700">
+                        <span class="font-bold">الإجمالي النهائي:</span>
+                        <span id="cart-total" class="text-2xl font-black text-blue-500">0.00$</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <input type="text" id="mc-username" placeholder="اسمك في اللعبة (Minecraft Name)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 text-sm">
+                    <button onclick="checkout()" class="w-full bg-blue-600 py-4 rounded-xl font-bold hover:bg-blue-700 transition flex items-center justify-center gap-2">
+                        <i class="fas fa-lock"></i> إتمام الدفع والدفع الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-green-500 text-white px-8 py-3 rounded-full font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-[200]">
+        تمت الإضافة للسلة بنجاح!
+    </div>
+
+    <script>
+        let cart = [];
+        let discount = 0; // Percentage discount
+        const promoCodes = {
+            'LEGEND': 20,   // 20% Discount
+            'NEWYEAR': 15,
+            'START': 10
+        };
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            showNotification("تمت إضافة " + name + " للسلة!");
+        }
+
+        function updateCartUI() {
+            const cartList = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const subtotalEl = document.getElementById('subtotal');
+            const discountRow = document.getElementById('discount-row');
+            const discountPercentEl = document.getElementById('discount-percent');
+            const discountAmountEl = document.getElementById('discount-amount');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartCount.innerText = cart.length;
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<p class="text-center text-slate-500 py-10">السلة فارغة حالياً</p>';
+                subtotalEl.innerText = '0.00$';
+                cartTotal.innerText = '0.00$';
+                discountRow.classList.add('hidden');
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+            cart.forEach((item, index) => {
+                subtotal += item.price;
+                html += `
+                    <div class="flex justify-between items-center bg-slate-800 p-4 rounded-xl border border-slate-700 animate-in slide-in-from-bottom-2 duration-300">
+                        <div>
+                            <p class="font-bold">${item.name}</p>
+                            <p class="text-blue-500 text-sm font-mono">${item.price}$</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-400 p-2"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            });
+            
+            cartList.innerHTML = html;
+            
+            // Final Calculations
+            const discountValue = (subtotal * discount) / 100;
+            const finalTotal = subtotal - discountValue;
+
+            subtotalEl.innerText = subtotal.toFixed(2) + '$';
+            
+            if (discount > 0) {
+                discountRow.classList.remove('hidden');
+                discountPercentEl.innerText = discount;
+                discountAmountEl.innerText = '-' + discountValue.toFixed(2) + '$';
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            cartTotal.innerText = finalTotal.toFixed(2) + '$';
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input').value.toUpperCase().trim();
+            const msg = document.getElementById('promo-msg');
+            
+            if (promoCodes[input]) {
+                discount = promoCodes[input];
+                msg.innerText = `تم تفعيل الخصم بنجاح: ${discount}%`;
+                msg.className = "text-[10px] mt-1 text-green-500 block";
+                updateCartUI();
+            } else {
+                discount = 0;
+                msg.innerText = "كود الخصم غير صحيح أو منتهي";
+                msg.className = "text-[10px] mt-1 text-red-500 block";
+                updateCartUI();
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function showNotification(text) {
+            const notif = document.getElementById('notification');
+            notif.innerText = text;
+            notif.classList.remove('opacity-0');
+            notif.classList.add('opacity-100');
+            setTimeout(() => {
+                notif.classList.remove('opacity-100');
+                notif.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        function checkout() {
+            const username = document.getElementById('mc-username').value;
+            if (cart.length === 0) {
+                alert('سلتك فارغة، أضف رتبة أولاً!');
+                return;
+            }
+            if (!username) {
+                alert('يرجى إدخال اسمك في ماينكرافت لإكمال العملية.');
+                return;
+            }
+            alert(`شكراً لك يا ${username}! جاري توجيهك إلى بوابة الدفع الآمنة لمبلغ ${document.getElementById('cart-total').innerText}...`);
+        }
+    </script>
+</body>
+</html>
